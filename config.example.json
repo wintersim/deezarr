@@ -1,0 +1,9 @@
+{
+    "deezer_arl": "YOUR_DEEZER_ARL_TOKEN_HERE",
+    "download_dir": "/downloads/deezarr",
+    "host": "0.0.0.0",
+    "port": 8484,
+    "quality": "FLAC",
+    "quality_fallback": true,
+    "api_key": ""
+}

@@ -1,0 +1,33 @@
+[Unit]
+Description=Deezarr - Deezer bridge for Lidarr
+After=network.target
+
+[Service]
+Type=simple
+User=deezarr
+Group=media
+WorkingDirectory=/opt/deezarr
+ExecStart=/opt/deezarr/.venv/bin/deezarr
+Restart=on-failure
+RestartSec=10
+UMask=0002
+
+# Config via environment (or use /opt/deezarr/config.json)
+EnvironmentFile=-/opt/deezarr/deezarr.env
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateDevices=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryMax=2G
+TasksMax=64
+# /var/tmp must be listed (not a subdir) so systemd doesn't fail when the
+# subdir doesn't exist yet at namespace setup time.
+# Add your download_dir here if it's outside /opt/deezarr or /var/tmp.
+ReadWritePaths=/opt/deezarr /var/tmp
+
+[Install]
+WantedBy=multi-user.target
