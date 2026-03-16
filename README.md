@@ -33,9 +33,11 @@ python3 -m venv .venv
 
 ### Production (systemd)
 
-An installer script and systemd service file are included. On the target server:
+Clone the repo on your server and run the installer:
 
 ```bash
+git clone https://github.com/YOUR_USERNAME/deezarr.git
+cd deezarr
 sudo ./install.sh
 ```
 
@@ -176,24 +178,6 @@ That's it! You can now:
 - When you grab/monitor an album, Lidarr sends it to Deezarr's download client
 - Deezarr downloads the FLAC files from Deezer
 - Lidarr picks up the completed download and imports it into your library
-
-## Deploying to a Remote Server
-
-A deploy script is included for pushing to a remote server via SSH:
-
-```bash
-DEEZARR_HOST=user@myserver ./deploy.sh
-# or with a custom install dir:
-DEEZARR_HOST=user@myserver DEEZARR_DIR=/opt/deezarr ./deploy.sh
-```
-
-For production, run the installer after deploying:
-
-```bash
-ssh user@myserver
-cd ~/deezarr
-sudo ./install.sh
-```
 
 ## Getting Your ARL Token
 
