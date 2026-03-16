@@ -36,7 +36,7 @@ python3 -m venv .venv
 Clone the repo on your server and run the installer:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/deezarr.git
+git clone https://github.com/wintersim/deezarr.git
 cd deezarr
 sudo ./install.sh
 ```
